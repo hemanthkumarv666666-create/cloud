@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CloudPath — Master 6-Month Roadmap Tracker</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f5f4f0;color:#1a1a1a;min-height:100vh}
+:root{
+  --accent:#7F77DD;--accent-dark:#3C3489;--accent-light:#EEEDFE;
+  --teal:#1D9E75;--teal-light:#E1F5EE;--teal-dark:#085041;
+  --amber:#BA7517;--amber-light:#FAEEDA;--amber-dark:#633806;
+  --coral:#D85A30;--coral-light:#FAECE7;--coral-dark:#4A1B0C;
+  --indigo:#534AB7;--indigo-light:#CECBF6;--indigo-dark:#26215C;
+  --blue:#185FA5;--blue-light:#E6F1FB;--blue-dark:#042C53;
+  --gold:#9c6f00;--gold-light:#fff8e1;
+  --bg:#f5f4f0;--surface:#ffffff;--surface2:#f1efe8;--surface3:#e8e6e0;
+  --border:#e0ddd5;--border2:#cccac0;
+  --text:#1a1a1a;--text2:#5f5e5a;--text3:#888780;
+  --radius:10px;--radius-lg:14px;--radius-xl:18px;
+}
+.app{max-width:780px;margin:0 auto;padding:2rem 1.25rem 5rem}
+
+/* ── HEADER ── */
+.topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:1.5rem}
+.logo-row{display:flex;align-items:center;gap:12px}
+.logo-icon{width:44px;height:44px;border-radius:13px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-icon i{font-size:22px;color:#fff}
+.app-title{font-size:22px;font-weight:700;color:var(--text);letter-spacing:-0.4px}
+.app-sub{font-size:12px;color:var(--text3);margin-top:2px}
+.btn-group{display:flex;gap:8px;flex-wrap:wrap}
+button{font-family:inherit;cursor:pointer;border:1px solid var(--border2);border-radius:var(--radius);padding:8px 16px;font-size:13px;font-weight:500;background:var(--surface);color:var(--text);transition:all 0.15s;display:inline-flex;align-items:center;gap:6px}
+button:hover{background:var(--surface2)}
+button:active{transform:scale(0.97)}
+button:disabled{opacity:0.35;cursor:not-allowed;pointer-events:none}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.primary:hover{background:#534AB7;border-color:#534AB7}
+button.danger{color:#a32d2d;border-color:#f0959580}
+button.danger:hover{background:var(--coral-light)}
+button.undo-btn{color:var(--amber-dark);border-color:#EF9F2780}
+button.undo-btn:hover{background:var(--amber-light)}
+
+/* ── STATS ── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.25rem}
+@media(max-width:520px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 16px}
+.stat-label{font-size:11px;color:var(--text3);margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px}
+.stat-val{font-size:26px;font-weight:700;color:var(--text);line-height:1}
+.stat-sub{font-size:11px;color:var(--text3);margin-top:4px}
+
+/* ── MASTER BAR ── */
+.master-bar-wrap{background:var(--surface);border-radius:var(--radius-lg);padding:16px 18px;margin-bottom:1.75rem;border:1px solid var(--border)}
+.master-bar-label{display:flex;justify-content:space-between;font-size:13px;color:var(--text2);margin-bottom:10px;font-weight:500}
+.master-bar-label span:last-child{color:var(--text);font-weight:700}
+.bar-track{height:9px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#7F77DD,#B5AEF0);transition:width 0.5s cubic-bezier(.4,0,.2,1)}
+
+/* ── CERT STRIP ── */
+.cert-strip{background:var(--gold-light);border:1px solid #f0c040;border-radius:var(--radius-lg);padding:13px 16px;margin-bottom:1.75rem;display:flex;align-items:flex-start;gap:10px}
+.cert-strip i{font-size:20px;color:var(--gold);flex-shrink:0;margin-top:1px}
+.cert-strip-title{font-size:13px;font-weight:700;color:#7a5200;margin-bottom:4px}
+.cert-path{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cert-badge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;background:#fff;border:1px solid #f0c04080;color:#7a5200;white-space:nowrap}
+.cert-arrow{color:#c8a000;font-size:14px}
+
+/* ── MONTH BLOCKS ── */
+.month-block{margin-bottom:12px;border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden;background:var(--surface)}
+.month-header{padding:16px 18px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;transition:background 0.15s}
+.month-header:hover{background:var(--surface2)}
+.month-badge{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.month-info{flex:1;min-width:0}
+.month-name{font-size:14px;font-weight:700;color:var(--text)}
+.month-desc{font-size:12px;color:var(--text3);margin-top:1px}
+.month-pct{font-size:13px;font-weight:700;color:var(--text2);min-width:38px;text-align:right;margin-right:2px}
+.month-chevron{transition:transform 0.22s;color:var(--text3);font-size:18px}
+.month-chevron.open{transform:rotate(180deg)}
+.month-progress-bar{height:3px;background:var(--surface2)}
+.month-progress-fill{height:100%;transition:width 0.5s cubic-bezier(.4,0,.2,1)}
+.weeks-wrap{display:none;padding:0 14px 14px}
+.weeks-wrap.open{display:block}
+
+/* ── WEEK CARDS ── */
+.week-card{border:1px solid var(--border);border-radius:var(--radius);margin-top:10px;overflow:hidden}
+.week-header{padding:11px 14px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;background:var(--surface);transition:background 0.15s}
+.week-header:hover{background:var(--surface2)}
+.week-tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;flex-shrink:0}
+.week-title{font-size:13px;font-weight:600;color:var(--text);flex:1}
+.week-progress{font-size:12px;color:var(--text3);margin-right:6px;font-weight:500}
+.tasks-wrap{display:none;padding:10px 14px 12px;background:#fafaf8;border-top:1px solid var(--border)}
+.tasks-wrap.open{display:block}
+.section-label{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.6px;margin:8px 0 6px;display:flex;align-items:center;gap:5px}
+.task-row{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid #f0ede8}
+.task-row:last-child{border-bottom:none}
+.task-check{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--border2);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.15s;background:var(--surface);margin-top:1px}
+.task-check:hover{border-color:var(--accent)}
+.task-check.done{background:var(--accent);border-color:var(--accent)}
+.task-check.done i{font-size:12px;color:#fff}
+.task-text{font-size:13px;color:var(--text);flex:1;line-height:1.5}
+.task-text.done{color:var(--text3);text-decoration:line-through}
+
+/* ── CERT MILESTONE CARDS ── */
+.cert-milestone{background:var(--gold-light);border:1px solid #f0c04060;border-radius:var(--radius);margin-top:10px;padding:12px 14px;display:flex;align-items:flex-start;gap:10px}
+.cert-milestone i{color:var(--gold);font-size:18px;flex-shrink:0;margin-top:1px}
+.cert-milestone-title{font-size:12px;font-weight:700;color:#7a5200;margin-bottom:2px}
+.cert-milestone-body{font-size:12px;color:#9a6800;line-height:1.6}
+
+/* ── POST ROADMAP ── */
+.post-section{margin-top:2rem;border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden;background:var(--surface)}
+.post-header{padding:16px 18px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;background:linear-gradient(135deg,#EEEDFE,#E6F1FB)}
+.post-header:hover{filter:brightness(0.97)}
+.post-title{font-size:15px;font-weight:700;color:var(--accent-dark);flex:1}
+.post-body{display:none;padding:14px 18px 18px}
+.post-body.open{display:block}
+.cert-future-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+@media(max-width:500px){.cert-future-grid{grid-template-columns:1fr}}
+.cert-future-card{border:1px solid var(--border);border-radius:var(--radius);padding:13px 14px;background:var(--surface2)}
+.cert-future-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.cert-future-reason{font-size:12px;color:var(--text2);line-height:1.6}
+.cert-order{margin-top:14px;background:var(--surface2);border-radius:var(--radius);padding:14px 16px}
+.cert-order-title{font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px}
+.cert-order-item{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border)}
+.cert-order-item:last-child{border-bottom:none}
+.cert-order-num{width:22px;height:22px;border-radius:50%;background:var(--accent-light);color:var(--accent-dark);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cert-order-name{font-size:13px;color:var(--text);font-weight:500}
+.cert-order-note{font-size:11px;color:var(--text3);margin-left:auto}
+
+/* ── SAVE BANNER ── */
+.save-banner{display:none;background:var(--amber-light);border-top:1px solid #EF9F2760;padding:12px 20px;align-items:center;gap:10px;font-size:13px;color:var(--amber-dark);font-weight:600;position:sticky;bottom:0;z-index:50}
+.save-banner.show{display:flex}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(40px);background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);padding:10px 20px;font-size:13px;color:var(--text);transition:transform 0.3s ease,opacity 0.3s;opacity:0;z-index:999;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* ── MODAL ── */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:200;align-items:center;justify-content:center}
+.modal-bg.show{display:flex}
+.modal{background:var(--surface);border-radius:var(--radius-lg);padding:28px;max-width:360px;width:90%;border:1px solid var(--border)}
+.modal h3{font-size:17px;font-weight:700;color:var(--text);margin-bottom:10px}
+.modal p{font-size:13px;color:var(--text2);margin-bottom:22px;line-height:1.7}
+.modal-btns{display:flex;gap:10px;justify-content:flex-end}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="topbar">
+    <div class="logo-row">
+      <div class="logo-icon"><i class="ti ti-cloud-bolt"></i></div>
+      <div>
+        <div class="app-title">CloudPath Pro</div>
+        <div class="app-sub">Master 6-Month Cloud + DevOps + AI Roadmap</div>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button class="undo-btn" onclick="undoSave()" id="undo-btn" disabled>
+        <i class="ti ti-arrow-back-up"></i> Undo
+      </button>
+      <button class="primary" onclick="saveProgress()">
+        <i class="ti ti-device-floppy"></i> Save
+      </button>
+      <button class="danger" onclick="showReset()">
+        <i class="ti ti-rotate"></i> Reset all
+      </button>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat">
+      <div class="stat-label">Overall</div>
+      <div class="stat-val" id="stat-pct">0%</div>
+      <div class="stat-sub">completed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Tasks done</div>
+      <div class="stat-val" id="stat-done">0</div>
+      <div class="stat-sub" id="stat-total">of 0 total</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Weeks active</div>
+      <div class="stat-val" id="stat-weeks">0</div>
+      <div class="stat-sub">of 24 weeks</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Current month</div>
+      <div class="stat-val" id="stat-month">—</div>
+      <div class="stat-sub">in focus</div>
+    </div>
+  </div>
+
+  <!-- MASTER PROGRESS BAR -->
+  <div class="master-bar-wrap">
+    <div class="master-bar-label">
+      <span>Roadmap progress</span>
+      <span id="bar-pct-label">0%</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" id="master-bar" style="width:0%"></div></div>
+  </div>
+
+  <!-- CERT PATH STRIP -->
+  <div class="cert-strip">
+    <i class="ti ti-certificate"></i>
+    <div>
+      <div class="cert-strip-title">Certification Roadmap</div>
+      <div class="cert-path">
+        <span class="cert-badge">Cloud Practitioner (opt.)</span>
+        <span class="cert-arrow">→</span>
+        <span class="cert-badge">SAA (Month 4)</span>
+        <span class="cert-arrow">→</span>
+        <span class="cert-badge">SysOps (Month 6)</span>
+        <span class="cert-arrow">→</span>
+        <span class="cert-badge">Terraform Assoc.</span>
+        <span class="cert-arrow">→</span>
+        <span class="cert-badge">CKAD</span>
+        <span class="cert-arrow">→</span>
+        <span class="cert-badge">AWS Security</span>
+        <span class="cert-arrow">→</span>
+        <span class="cert-badge">DevOps Pro</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MONTHS -->
+  <div id="months-container"></div>
+
+  <!-- POST ROADMAP SECTION -->
+  <div class="post-section" style="margin-top:1.5rem">
+    <div class="post-header" onclick="togglePost()">
+      <i class="ti ti-road" style="font-size:20px;color:var(--accent)"></i>
+      <span class="post-title">Months 7–12 — Advanced Certifications</span>
+      <i class="ti ti-chevron-down" id="post-chev" style="font-size:18px;color:var(--accent-dark);transition:transform 0.2s"></i>
+    </div>
+    <div class="post-body" id="post-body">
+      <div class="cert-future-grid">
+        <div class="cert-future-card">
+          <div class="cert-future-name"><i class="ti ti-certificate" style="color:var(--amber);font-size:16px"></i>HashiCorp Terraform Associate</div>
+          <div class="cert-future-reason">Terraform becomes one of your strongest skills — validate it officially.</div>
+        </div>
+        <div class="cert-future-card">
+          <div class="cert-future-name"><i class="ti ti-certificate" style="color:var(--teal);font-size:16px"></i>CKAD</div>
+          <div class="cert-future-reason">Certified Kubernetes Application Developer — validates your K8s hands-on depth.</div>
+        </div>
+        <div class="cert-future-card">
+          <div class="cert-future-name"><i class="ti ti-certificate" style="color:var(--coral);font-size:16px"></i>AWS Security – Specialty</div>
+          <div class="cert-future-reason">Advanced security cert. Not urgent but highly valuable.</div>
+        </div>
+        <div class="cert-future-card">
+          <div class="cert-future-name"><i class="ti ti-certificate" style="color:var(--indigo);font-size:16px"></i>AWS DevOps Engineer – Professional</div>
+          <div class="cert-future-reason">Only after significant hands-on experience. The crown cert.</div>
+        </div>
+      </div>
+      <div class="cert-order">
+        <div class="cert-order-title">Final certification order</div>
+        <div class="cert-order-item"><div class="cert-order-num">1</div><div class="cert-order-name">Cloud Practitioner</div><div class="cert-order-note">optional</div></div>
+        <div class="cert-order-item"><div class="cert-order-num">2</div><div class="cert-order-name">Solutions Architect Associate</div><div class="cert-order-note">Month 4</div></div>
+        <div class="cert-order-item"><div class="cert-order-num">3</div><div class="cert-order-name">SysOps Administrator Associate</div><div class="cert-order-note">Month 6</div></div>
+        <div class="cert-order-item"><div class="cert-order-num">4</div><div class="cert-order-name">Terraform Associate</div><div class="cert-order-note">Month 7–8</div></div>
+        <div class="cert-order-item"><div class="cert-order-num">5</div><div class="cert-order-name">CKAD</div><div class="cert-order-note">Month 8–9</div></div>
+        <div class="cert-order-item"><div class="cert-order-num">6</div><div class="cert-order-name">AWS Security – Specialty</div><div class="cert-order-note">advanced</div></div>
+        <div class="cert-order-item"><div class="cert-order-num">7</div><div class="cert-order-name">AWS DevOps Engineer – Professional</div><div class="cert-order-note">crown</div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end .app -->
+
+<!-- SAVE BANNER -->
+<div class="save-banner" id="save-banner">
+  <i class="ti ti-alert-circle"></i>
+  <span>You have unsaved changes</span>
+  <button onclick="saveProgress()" style="margin-left:auto;padding:6px 14px;font-size:12px" class="primary">Save now</button>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"><i class="ti ti-check"></i><span id="toast-msg"></span></div>
+
+<!-- RESET MODAL -->
+<div class="modal-bg" id="reset-modal">
+  <div class="modal">
+    <h3>Reset all progress?</h3>
+    <p>This will permanently clear every completed task and your entire save history. This cannot be undone.</p>
+    <div class="modal-btns">
+      <button onclick="hideReset()">Cancel</button>
+      <button class="danger" onclick="resetAll()"><i class="ti ti-rotate"></i> Reset everything</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ROADMAP = [
+  {
+    id:"m1", name:"Month 1", desc:"Foundations",
+    color:"#7F77DD", colorLight:"#EEEDFE", colorText:"#3C3489", barColor:"#7F77DD",
+    weeks:[
+      { id:"w1", name:"Week 1", title:"Linux Basics",
+        learn:["File System","Users","Groups","Permissions"],
+        project:["Linux Cheat Sheet"],
+        ai:["Linux quizzes","Linux troubleshooting scenarios"],
+        cert:[] },
+      { id:"w2", name:"Week 2", title:"Linux Administration",
+        learn:["Processes","Logs","Services","Bash"],
+        project:["Server Health Monitor"],
+        ai:[], cert:[] },
+      { id:"w3", name:"Week 3", title:"Networking",
+        learn:["DNS","TCP/IP","HTTP","HTTPS","Routing","NAT"],
+        project:["Website Request Flow Diagram"],
+        ai:[], cert:[] },
+      { id:"w4", name:"Week 4", title:"Git + GitHub + Python",
+        learn:["Git","Python","APIs","JSON"],
+        project:["Log Analyzer"],
+        ai:[], cert:[] }
+    ]
+  },
+  {
+    id:"m2", name:"Month 2", desc:"AWS Foundations",
+    color:"#1D9E75", colorLight:"#E1F5EE", colorText:"#085041", barColor:"#1D9E75",
+    weeks:[
+      { id:"w5", name:"Week 5", title:"IAM · EC2 · S3",
+        learn:["IAM","EC2","S3"],
+        project:["Static Website Hosting"],
+        ai:[], cert:[] },
+      { id:"w6", name:"Week 6", title:"VPC · Subnets · Security Groups",
+        learn:["VPC","Subnets","Security Groups"],
+        project:["Custom VPC"],
+        ai:[], cert:[] },
+      { id:"w7", name:"Week 7", title:"CloudWatch · Load Balancer · Auto Scaling",
+        learn:["CloudWatch","Load Balancer","Auto Scaling"],
+        project:["Highly Available Web App"],
+        ai:[], cert:[] },
+      { id:"w8", name:"Week 8", title:"RDS · DynamoDB",
+        learn:["RDS","DynamoDB"],
+        project:["Full AWS Architecture"],
+        ai:[],
+        cert:["Start studying: AWS Certified Solutions Architect – Associate","Do NOT take the exam yet"] }
+    ]
+  },
+  {
+    id:"m3", name:"Month 3", desc:"Docker + Terraform",
+    color:"#BA7517", colorLight:"#FAEEDA", colorText:"#633806", barColor:"#BA7517",
+    weeks:[
+      { id:"w9", name:"Week 9", title:"Docker",
+        learn:["Docker Images","Containers","Dockerfile"],
+        project:["Containerize Flask App"],
+        ai:[], cert:[] },
+      { id:"w10", name:"Week 10", title:"Docker Compose",
+        learn:["Docker Compose","Networks","Volumes"],
+        project:["Multi-container Application"],
+        ai:[], cert:[] },
+      { id:"w11", name:"Week 11", title:"Terraform Basics",
+        learn:["Providers","Resources","Variables"],
+        project:["Provision EC2"],
+        ai:[], cert:[] },
+      { id:"w12", name:"Week 12", title:"Terraform Advanced",
+        learn:["State management","Modules","Outputs"],
+        project:["Provision VPC → EC2 → RDS using Terraform"],
+        ai:[],
+        cert:["Continue SAA preparation — target 70–80% on practice tests"] }
+    ]
+  },
+  {
+    id:"m4", name:"Month 4", desc:"CI/CD + Kubernetes",
+    color:"#D85A30", colorLight:"#FAECE7", colorText:"#4A1B0C", barColor:"#D85A30",
+    weeks:[
+      { id:"w13", name:"Week 13", title:"GitHub Actions",
+        learn:["Build pipelines","Test automation","Deploy workflows"],
+        project:["Auto Deploy Pipeline"],
+        ai:[], cert:[] },
+      { id:"w14", name:"Week 14", title:"Kubernetes Basics",
+        learn:["Pods","Deployments","Services"],
+        project:["Deploy application to K8s"],
+        ai:[], cert:[] },
+      { id:"w15", name:"Week 15", title:"Kubernetes Intermediate",
+        learn:["ConfigMaps","Secrets","Volumes"],
+        project:["Deploy real application with config and secrets"],
+        ai:[], cert:[] },
+      { id:"w16", name:"Week 16", title:"Amazon EKS",
+        learn:["Managed Kubernetes on AWS","EKS cluster setup","Node groups"],
+        project:["Deploy real application on EKS"],
+        ai:[],
+        cert:["🎯 ATTEMPT: AWS Certified Solutions Architect – Associate","You now have enough hands-on knowledge. This is the perfect point."] }
+    ]
+  },
+  {
+    id:"m5", name:"Month 5", desc:"Production Engineering",
+    color:"#534AB7", colorLight:"#CECBF6", colorText:"#26215C", barColor:"#534AB7",
+    weeks:[
+      { id:"w17", name:"Week 17", title:"Prometheus",
+        learn:["Prometheus architecture","Metrics collection","PromQL basics"],
+        project:["Set up Prometheus monitoring"],
+        ai:[], cert:[] },
+      { id:"w18", name:"Week 18", title:"Grafana",
+        learn:["Grafana dashboards","Data sources","Alerting"],
+        project:["Cluster monitoring dashboard"],
+        ai:[], cert:[] },
+      { id:"w19", name:"Week 19", title:"Observability",
+        learn:["Metrics","Logs","Traces","OpenTelemetry"],
+        project:["End-to-end observability stack"],
+        ai:[], cert:[] },
+      { id:"w20", name:"Week 20", title:"Security",
+        learn:["IAM Best Practices","Secrets Management","DevSecOps Basics"],
+        project:["Harden deployment"],
+        ai:[],
+        cert:["Start studying: AWS Certified SysOps Administrator – Associate","Monitoring, Logging & Operations now make sense"] }
+    ]
+  },
+  {
+    id:"m6", name:"Month 6", desc:"GitOps + AI + Capstone",
+    color:"#185FA5", colorLight:"#E6F1FB", colorText:"#042C53", barColor:"#185FA5",
+    weeks:[
+      { id:"w21", name:"Week 21", title:"ArgoCD + GitOps",
+        learn:["GitOps principles","ArgoCD setup","Git-driven deployment"],
+        project:["Deploy app via ArgoCD"],
+        ai:[], cert:[] },
+      { id:"w22", name:"Week 22", title:"AI-Assisted Terraform",
+        learn:["LLM-assisted IaC","Prompt engineering for infra"],
+        project:["Infrastructure Generator (AI-powered)"],
+        ai:["Use AI to generate Terraform modules","Auto-validate infra configs"], cert:[] },
+      { id:"w23", name:"Week 23", title:"AI Log Analyzer",
+        learn:["Log parsing with LLMs","Incident pattern recognition"],
+        project:["Cloud Incident Assistant"],
+        ai:["Build AI log analyzer","LLM-assisted incident summarization"], cert:[] },
+      { id:"w24", name:"Week 24", title:"Capstone Project",
+        learn:[],
+        project:[
+          "Route53 → CloudFront → Load Balancer → EKS → RDS → S3",
+          "Docker containerization","Terraform IaC","Kubernetes orchestration",
+          "GitHub Actions CI/CD","Prometheus + Grafana monitoring",
+          "IAM + Secrets security","ArgoCD GitOps"
+        ],
+        ai:[],
+        cert:["🎯 ATTEMPT: AWS Certified SysOps Administrator – Associate","Optional if ready — otherwise push to Month 7–8"] }
+    ]
+  }
+];
+
+const STORAGE_KEY="cloudpath_pro_v1";
+const UNDO_KEY="cloudpath_pro_undo_v1";
+let state={};
+let toastTimer;
+
+function tid(mId,wId,type,i){return mId+"_"+wId+"_"+type+"_"+i}
+function ls(k){try{const s=localStorage.getItem(k);return s?JSON.parse(s):null}catch{return null}}
+function lss(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+function lsd(k){try{localStorage.removeItem(k)}catch{}}
+
+function countTasks(){
+  let total=0,done=0;
+  ROADMAP.forEach(m=>m.weeks.forEach(w=>{
+    ["learn","project","ai"].forEach(type=>{
+      w[type].forEach((_,i)=>{total++;if(state[tid(m.id,w.id,type,i)])done++});
+    });
+  }));
+  return{total,done};
+}
+function countWeeks(){
+  let active=0;
+  ROADMAP.forEach(m=>m.weeks.forEach(w=>{
+    let any=false;
+    ["learn","project","ai"].forEach(type=>{w[type].forEach((_,i)=>{if(state[tid(m.id,w.id,type,i)])any=true})});
+    if(any)active++;
+  }));
+  return active;
+}
+function currentMonthFocus(){
+  for(let mi=ROADMAP.length-1;mi>=0;mi--){
+    let any=false;
+    ROADMAP[mi].weeks.forEach(w=>{
+      ["learn","project","ai"].forEach(type=>{w[type].forEach((_,i)=>{if(state[tid(ROADMAP[mi].id,w.id,type,i)])any=true})});
+    });
+    if(any)return mi+1;
+  }
+  return 1;
+}
+
+function updateStats(){
+  const{total,done}=countTasks();
+  const pct=total>0?Math.round(done/total*100):0;
+  document.getElementById("stat-pct").textContent=pct+"%";
+  document.getElementById("stat-done").textContent=done;
+  document.getElementById("stat-total").textContent="of "+total+" total";
+  document.getElementById("stat-weeks").textContent=countWeeks();
+  document.getElementById("stat-month").textContent="M"+currentMonthFocus();
+  document.getElementById("master-bar").style.width=pct+"%";
+  document.getElementById("bar-pct-label").textContent=pct+"%";
+  ROADMAP.forEach(m=>{
+    let mt=0,md=0;
+    m.weeks.forEach(w=>{
+      ["learn","project","ai"].forEach(type=>{w[type].forEach((_,i)=>{mt++;if(state[tid(m.id,w.id,type,i)])md++})});
+    });
+    const mp=mt>0?Math.round(md/mt*100):0;
+    const pe=document.getElementById("mpct-"+m.id);
+    const fe=document.getElementById("mfill-"+m.id);
+    if(pe)pe.textContent=mp+"%";
+    if(fe)fe.style.width=mp+"%";
+    m.weeks.forEach(w=>{
+      let wt=0,wd=0;
+      ["learn","project","ai"].forEach(type=>{w[type].forEach((_,i)=>{wt++;if(state[tid(m.id,w.id,type,i)])wd++})});
+      const we=document.getElementById("wpct-"+w.id);
+      if(we)we.textContent=wd+"/"+wt;
+    });
+  });
+}
+
+function toggleTask(id){
+  state[id]=!state[id];
+  const box=document.getElementById("chk-"+id);
+  const txt=document.getElementById("txt-"+id);
+  if(box){
+    if(state[id]){box.classList.add("done");box.innerHTML='<i class="ti ti-check"></i>'}
+    else{box.classList.remove("done");box.innerHTML=""}
+  }
+  if(txt){state[id]?txt.classList.add("done"):txt.classList.remove("done")}
+  document.getElementById("save-banner").classList.add("show");
+  updateStats();
+}
+
+function saveProgress(){
+  lss(UNDO_KEY,ls(STORAGE_KEY)||{});
+  lss(STORAGE_KEY,state);
+  document.getElementById("save-banner").classList.remove("show");
+  document.getElementById("undo-btn").disabled=false;
+  showToast("ti-device-floppy","Progress saved successfully");
+}
+function undoSave(){
+  const prev=ls(UNDO_KEY);
+  if(!prev){showToast("ti-alert-circle","Nothing to undo");return}
+  lss(STORAGE_KEY,prev);
+  state={...prev};
+  lsd(UNDO_KEY);
+  document.getElementById("undo-btn").disabled=true;
+  rebuildChecks();updateStats();
+  showToast("ti-arrow-back-up","Reverted to previous save");
+}
+function rebuildChecks(){
+  ROADMAP.forEach(m=>m.weeks.forEach(w=>{
+    ["learn","project","ai"].forEach(type=>{
+      w[type].forEach((_,i)=>{
+        const id=tid(m.id,w.id,type,i);
+        const box=document.getElementById("chk-"+id);
+        const txt=document.getElementById("txt-"+id);
+        if(box){if(state[id]){box.classList.add("done");box.innerHTML='<i class="ti ti-check"></i>'}else{box.classList.remove("done");box.innerHTML=""}}
+        if(txt){state[id]?txt.classList.add("done"):txt.classList.remove("done")}
+      });
+    });
+  }));
+}
+function showReset(){document.getElementById("reset-modal").classList.add("show")}
+function hideReset(){document.getElementById("reset-modal").classList.remove("show")}
+function resetAll(){
+  state={};lss(STORAGE_KEY,state);lsd(UNDO_KEY);
+  document.getElementById("save-banner").classList.remove("show");
+  document.getElementById("undo-btn").disabled=true;
+  hideReset();rebuildChecks();updateStats();
+  showToast("ti-rotate","All progress has been reset");
+}
+function showToast(icon,msg){
+  const t=document.getElementById("toast");
+  t.querySelector("i").className="ti "+icon;
+  document.getElementById("toast-msg").textContent=msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove("show"),2800);
+}
+function toggleMonth(mId){
+  const w=document.getElementById("weeks-"+mId);
+  const ch=document.getElementById("chev-"+mId);
+  w.classList.contains("open")?(w.classList.remove("open"),ch.classList.remove("open")):(w.classList.add("open"),ch.classList.add("open"));
+}
+function toggleWeek(wId){
+  const t=document.getElementById("tasks-"+wId);
+  t.classList.contains("open")?t.classList.remove("open"):t.classList.add("open");
+}
+function togglePost(){
+  const b=document.getElementById("post-body");
+  const ch=document.getElementById("post-chev");
+  b.classList.contains("open")?(b.classList.remove("open"),ch.style.transform=""):(b.classList.add("open"),ch.style.transform="rotate(180deg)");
+}
+
+function taskRows(mId,wId,type,items){
+  if(!items||!items.length)return"";
+  const icons={learn:"ti-book",project:"ti-code",ai:"ti-robot"};
+  const labels={learn:"Learn",project:"Project",ai:"AI Usage"};
+  const colors={learn:"",project:"color:var(--teal)",ai:"color:var(--indigo)"};
+  return`<div class="section-label" style="${colors[type]}"><i class="ti ${icons[type]}" style="font-size:12px"></i> ${labels[type]}</div>`+
+    items.map((item,i)=>{
+      const id=tid(mId,wId,type,i);
+      const done=state[id]||false;
+      return`<div class="task-row">
+        <div class="task-check${done?" done":""}" id="chk-${id}" onclick="toggleTask('${id}')">${done?'<i class="ti ti-check"></i>':""}</div>
+        <span class="task-text${done?" done":""}" id="txt-${id}">${item}</span>
+      </div>`;
+    }).join("");
+}
+
+function renderApp(){
+  const container=document.getElementById("months-container");
+  container.innerHTML="";
+  ROADMAP.forEach((m,mi)=>{
+    const div=document.createElement("div");
+    div.className="month-block";
+    const totalWeekTasks=m.weeks.reduce((a,w)=>a+w.learn.length+w.project.length+w.ai.length,0);
+    div.innerHTML=`
+      <div class="month-header" onclick="toggleMonth('${m.id}')">
+        <div class="month-badge" style="background:${m.colorLight};color:${m.colorText}">M${mi+1}</div>
+        <div class="month-info">
+          <div class="month-name">${m.name} — ${m.desc}</div>
+          <div class="month-desc">Weeks ${mi*4+1}–${mi*4+4} · ${totalWeekTasks} tasks</div>
+        </div>
+        <span class="month-pct" id="mpct-${m.id}">0%</span>
+        <i class="ti ti-chevron-down month-chevron" id="chev-${m.id}"></i>
+      </div>
+      <div class="month-progress-bar"><div class="month-progress-fill" id="mfill-${m.id}" style="width:0%;background:${m.barColor}"></div></div>
+      <div class="weeks-wrap" id="weeks-${m.id}">
+        ${m.weeks.map(w=>{
+          const taskCount=w.learn.length+w.project.length+w.ai.length;
+          const hasCert=w.cert&&w.cert.length>0;
+          return`<div class="week-card">
+            <div class="week-header" onclick="toggleWeek('${w.id}')">
+              <span class="week-tag" style="background:${m.colorLight};color:${m.colorText}">${w.name}</span>
+              <span class="week-title">${w.title}${hasCert?' <i class="ti ti-certificate" style="font-size:13px;color:#c8a000;margin-left:4px" title="Certification milestone"></i>':""}</span>
+              <span class="week-progress" id="wpct-${w.id}">0/${taskCount}</span>
+              <i class="ti ti-chevron-right" style="font-size:14px;color:#aaa"></i>
+            </div>
+            <div class="tasks-wrap" id="tasks-${w.id}">
+              ${taskRows(m.id,w.id,"learn",w.learn)}
+              ${taskRows(m.id,w.id,"project",w.project)}
+              ${taskRows(m.id,w.id,"ai",w.ai)}
+              ${hasCert?`<div class="cert-milestone">
+                <i class="ti ti-certificate"></i>
+                <div>
+                  <div class="cert-milestone-title">Certification milestone</div>
+                  <div class="cert-milestone-body">${w.cert.join("<br>")}</div>
+                </div>
+              </div>`:""}
+            </div>
+          </div>`;
+        }).join("")}
+      </div>`;
+    container.appendChild(div);
+  });
+  // open first month and first week
+  document.getElementById("weeks-"+ROADMAP[0].id).classList.add("open");
+  document.getElementById("chev-"+ROADMAP[0].id).classList.add("open");
+  document.getElementById("tasks-"+ROADMAP[0].weeks[0].id).classList.add("open");
+}
+
+state=ls(STORAGE_KEY)||{};
+if(ls(UNDO_KEY))document.getElementById("undo-btn").disabled=false;
+renderApp();
+updateStats();
+</script>
+</body>
+</html>
